@@ -1,0 +1,438 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@import "tailwindcss";
+
+:root {
+  --color-light-bg: #f0f4f8;
+  --color-light-surface: rgba(255, 255, 255, 0.8);
+  --color-light-card: rgba(255, 255, 255, 0.7);
+  --color-light-border: rgba(0, 0, 0, 0.08);
+
+  --color-cyan: #00d4ff;
+  --color-cyan-dim: rgba(0, 212, 255, 0.15);
+  --color-cyan-glow: rgba(0, 212, 255, 0.3);
+  --color-purple: #7c3aed;
+  --color-purple-dim: rgba(124, 58, 237, 0.15);
+  --color-purple-glow: rgba(124, 58, 237, 0.3);
+  --color-emerald: #10b981;
+  --color-amber: #f59e0b;
+  --color-danger: #ef4444;
+
+  --color-text-light: #e2e8f0;
+  --color-text-muted: #64748b;
+  --color-text-dark: #1e293b;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+}
+
+.dark, body.dark {
+  --color-dark-bg: #0a0e1a;
+  --color-dark-surface: rgba(15, 23, 42, 0.8);
+  --color-dark-surface-solid: #0f172a;
+  --color-dark-card: rgba(15, 23, 42, 0.6);
+  --color-dark-border: rgba(255, 255, 255, 0.08);
+}
+
+@theme {
+  --animate-fade-in: fade-in 0.5s ease-out both;
+  --animate-slide-up: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-down: slide-down 0.4s ease-out both;
+  --animate-slide-left: slide-left 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-slide-right: slide-right 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-scale-in: scale-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+  --animate-pulse-glow: pulse-glow 2s ease-in-out infinite;
+  --animate-pulse-neon: pulse-neon 2s ease-in-out infinite;
+  --animate-float: float 6s ease-in-out infinite;
+  --animate-flow-dots: flow-dots 1.5s linear infinite;
+  --animate-conveyor: conveyor 3s linear infinite;
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-radar-sweep: radar-sweep 4s linear infinite;
+  --animate-count-up: count-up 1.5s ease-out both;
+  --animate-shimmer: shimmer 2s linear infinite;
+  --animate-blink: blink 1s step-end infinite;
+}
+
+/* ========== KEYFRAMES ========== */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-down {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes slide-right {
+  from { opacity: 0; transform: translateX(-30px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.9); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px var(--color-cyan-glow), 0 0 20px var(--color-cyan-glow); }
+  50% { box-shadow: 0 0 10px var(--color-cyan-glow), 0 0 40px var(--color-cyan-glow); }
+}
+
+@keyframes pulse-neon {
+  0%, 100% { text-shadow: 0 0 5px var(--color-cyan-glow), 0 0 20px var(--color-cyan-glow); }
+  50% { text-shadow: 0 0 10px var(--color-cyan-glow), 0 0 40px var(--color-cyan-glow), 0 0 60px var(--color-cyan-glow); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+@keyframes flow-dots {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes conveyor {
+  from { background-position: 0 0; }
+  to { background-position: 40px 0; }
+}
+
+@keyframes radar-sweep {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes shimmer {
+  from { background-position: -200% 0; }
+  to { background-position: 200% 0; }
+}
+
+@keyframes blink {
+  50% { opacity: 0; }
+}
+
+@keyframes baggage-flow {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(100vw); opacity: 0; }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* ========== BASE STYLES ========== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Dark mode (default) */
+body.dark {
+  background-color: var(--color-dark-bg);
+  color: var(--color-text-light);
+}
+
+/* Light mode */
+body.light {
+  background-color: var(--color-light-bg);
+  color: var(--color-text-dark);
+}
+
+/* ========== GLASSMORPHISM ========== */
+.glass {
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .glass-card {
+  background: rgba(15, 23, 42, 0.6);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.light .glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.dark .glass-nav {
+  background: rgba(10, 14, 26, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+.light .glass-nav {
+  background: rgba(240, 244, 248, 0.85);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+  backdrop-filter: blur(20px);
+}
+
+/* ========== GRID OVERLAY ========== */
+.grid-overlay {
+  position: relative;
+}
+
+.grid-overlay::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.light .grid-overlay::before {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.03) 1px, transparent 1px);
+}
+
+/* ========== NEON EFFECTS ========== */
+.neon-text {
+  text-shadow: 0 0 10px var(--color-cyan-glow), 0 0 30px var(--color-cyan-glow);
+}
+
+.neon-border {
+  box-shadow: 0 0 5px var(--color-cyan-glow), inset 0 0 5px var(--color-cyan-glow);
+}
+
+.neon-border-purple {
+  box-shadow: 0 0 5px var(--color-purple-glow), inset 0 0 5px var(--color-purple-glow);
+}
+
+.glow-cyan {
+  box-shadow: 0 0 20px var(--color-cyan-glow);
+}
+
+.glow-purple {
+  box-shadow: 0 0 20px var(--color-purple-glow);
+}
+
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+.glow-amber {
+  box-shadow: 0 0 20px rgba(245, 158, 11, 0.3);
+}
+
+.glow-danger {
+  box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+}
+
+/* ========== GRADIENT TEXT ========== */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-purple));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-animated {
+  background: linear-gradient(135deg, var(--color-cyan), var(--color-purple), var(--color-cyan));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s linear infinite;
+}
+
+/* ========== SCROLLBAR ========== */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark ::-webkit-scrollbar-track,
+body.dark ::-webkit-scrollbar-track {
+  background: rgba(15, 23, 42, 0.5);
+}
+
+.light ::-webkit-scrollbar-track,
+body.light ::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dark ::-webkit-scrollbar-thumb,
+body.dark ::-webkit-scrollbar-thumb {
+  background: rgba(0, 212, 255, 0.3);
+  border-radius: 3px;
+}
+
+.light ::-webkit-scrollbar-thumb,
+body.light ::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(0, 212, 255, 0.5);
+}
+
+/* ========== REACT FLOW OVERRIDES ========== */
+.dark .react-flow__background {
+  background-color: var(--color-dark-bg) !important;
+}
+
+.light .react-flow__background {
+  background-color: #f8fafc !important;
+}
+
+.react-flow__node {
+  cursor: pointer;
+}
+
+.react-flow__edge-path {
+  stroke-width: 2;
+}
+
+.react-flow__controls {
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dark .react-flow__controls {
+  background: rgba(15, 23, 42, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.dark .react-flow__controls button {
+  background: rgba(15, 23, 42, 0.9);
+  color: #e2e8f0;
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.dark .react-flow__controls button:hover {
+  background: rgba(0, 212, 255, 0.15);
+}
+
+.dark .react-flow__minimap {
+  background: rgba(15, 23, 42, 0.8) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+}
+
+.react-flow__controls button svg {
+  fill: currentColor;
+}
+
+/* ========== TERMINAL / EVENT LOG ========== */
+.terminal-bg {
+  background: rgba(0, 0, 0, 0.9);
+  font-family: var(--font-mono);
+}
+
+.terminal-line {
+  padding: 2px 0;
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
+/* ========== CONVEYOR ANIMATION ========== */
+.conveyor-belt {
+  background: repeating-linear-gradient(
+    90deg,
+    rgba(0, 212, 255, 0.1) 0px,
+    rgba(0, 212, 255, 0.1) 18px,
+    rgba(0, 212, 255, 0.05) 18px,
+    rgba(0, 212, 255, 0.05) 20px
+  );
+  background-size: 40px 100%;
+  animation: conveyor 1s linear infinite;
+}
+
+/* ========== UTILITY CLASSES ========== */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* ========== RECHARTS OVERRIDES ========== */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(255, 255, 255, 0.05);
+}
+
+.light .recharts-cartesian-grid-horizontal line,
+.light .recharts-cartesian-grid-vertical line {
+  stroke: rgba(0, 0, 0, 0.05);
+}
+
+.recharts-tooltip-wrapper {
+  outline: none !important;
+}
+
+/* ========== FOCUS STYLES ========== */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* ========== SELECTION ========== */
+::selection {
+  background: rgba(0, 212, 255, 0.3);
+  color: white;
+}
+
+/* ========== PAGE TRANSITIONS ========== */
+.page-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.3s ease-out;
+}
+
+/* ========== BADGE SHIMMER ========== */
+.shimmer {
+  background: linear-gradient(
+    110deg,
+    transparent 25%,
+    rgba(255, 255, 255, 0.1) 37%,
+    transparent 63%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 2s linear infinite;
+}
